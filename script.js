@@ -106,11 +106,19 @@ document.addEventListener('DOMContentLoaded', function () {
     title.addEventListener('click', function () {
       applyBackground(title.getAttribute('data-bg'));
     });
-    // Keyboard accessibility: allow Enter/Space to trigger the toggle too
+    // Keyboard accessibility: allow Enter/Space to trigger the toggle and modal too
     title.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         applyBackground(title.getAttribute('data-bg'));
+        var targetModalSelector = title.getAttribute('data-bs-target');
+        if (targetModalSelector) {
+          var modalEl = document.querySelector(targetModalSelector);
+          if (modalEl) {
+            var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modalInstance.show();
+          }
+        }
       }
     });
   });
